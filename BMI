@@ -1,0 +1,33 @@
+def calculate_bmi(weight, height):
+    """計算 BMI 值"""
+    return weight / (height ** 2)
+
+def get_health_advice(bmi):
+    """根據 BMI 值提供健康建議"""
+    if bmi < 18.5:
+        return "體重過輕，建議增加營養攝取並適當運動。"
+    elif 18.5 <= bmi < 24:
+        return "體重正常，請繼續保持健康的生活方式！"
+    elif 24 <= bmi < 27:
+        return "體重過重，建議調整飲食並增加運動量。"
+    else:
+        return "肥胖，建議諮詢醫生並制定健康計畫。"
+
+def main():
+    print("歡迎使用 BMI 計算器！")
+    try:
+        height = float(input("請輸入您的身高（單位：公尺）："))
+        weight = float(input("請輸入您的體重（單位：公斤）："))
+        
+        if height <= 0 or weight <= 0:
+            print("身高和體重必須是正數！")
+            return
+        
+        bmi = calculate_bmi(weight, height)
+        print(f"您的 BMI 值為：{bmi:.2f}")
+        print(get_health_advice(bmi))
+    except ValueError:
+        print("輸入無效，請輸入數字！")
+
+if __name__ == "__main__":
+    main()
